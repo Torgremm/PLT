@@ -1,0 +1,6 @@
+# Proposed convention only; no current agent runtime discovers this file automatically.
+version: 1
+solution: PLT.sln
+instructions: AGENTS.md
+skills:
+  - .agents/skills/stl-small-change/SKILL.md
