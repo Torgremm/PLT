@@ -71,6 +71,17 @@ namespace PLT.Tests.InterpreterUnitTests
         }
 
         [Fact]
+        public void INC_ShouldPreserveHigherAccumulatorBytes()
+        {
+            var interpreter = CreateInterpreter();
+            interpreter.SetUIntAccumulator1(0x123456FFu);
+
+            interpreter.INC();
+
+            Assert.Equal(0x12345600u, interpreter.GetUIntAccumulator1());
+        }
+
+        [Fact]
         public void INC_ShouldThrowOnInvalidStep()
         {
             var interpreter = CreateInterpreter();
